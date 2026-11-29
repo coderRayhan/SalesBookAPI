@@ -39,20 +39,29 @@ if (app.Environment.IsDevelopment())
         options.Path = "/openapi/{documentName}.json";
     });
 
-    // Scalar UI
-    app.MapScalarApiReference(options =>
-    {
-        options
-            .WithTitle("API Documentation")
-            .WithTheme(ScalarTheme.Default)
-            .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient)
-            .WithOpenApiRoutePattern("/openapi/{documentName}.json");;
-    });
+    //// Scalar UI
+    //app.MapScalarApiReference(options =>
+    //{
+    //    options
+    //        .WithTitle("API Documentation")
+    //        .WithTheme(ScalarTheme.Default)
+    //        .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient)
+    //        .WithOpenApiRoutePattern("/openapi/{documentName}.json");;
+    //});
 }
 else 
 {
     app.UseHsts();
 }
+// Scalar UI
+app.MapScalarApiReference(options =>
+{
+    options
+        .WithTitle("API Documentation")
+        .WithTheme(ScalarTheme.Default)
+        .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient)
+        .WithOpenApiRoutePattern("/openapi/{documentName}.json"); ;
+});
 
 app.UseHttpsRedirection();
 app.UseCors(CORS_POLICY);
