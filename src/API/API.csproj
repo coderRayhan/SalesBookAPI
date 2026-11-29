@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>8ab551f4-7a80-425c-829d-10c2e7ca65a0</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="NSwag.AspNetCore" />
+    <PackageReference Include="NSwag.MSBuild">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="ZymLabs.NSwag.FluentValidation.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\api\" />
+  </ItemGroup>
+
+	<!-- Auto-generated Open API specification and Angular TypeScript clients -->
+	<PropertyGroup>
+		<RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+	</PropertyGroup>
+
+	<!-- NSwag configuration -->
+<!--    <Target Name="NSwag"-->
+<!--            AfterTargets="Build"-->
+<!--            Condition="'$(Configuration)' == 'Debug' And '$(SkipNSwag)' != 'True'">-->
+
+<!--        <Exec WorkingDirectory="$(ProjectDir)"-->
+<!--              EnvironmentVariables="ASPNETCORE_ENVIRONMENT=Development"-->
+<!--              Command="dotnet tool run nswag run config.nswag /variables:Configuration=$(Configuration)">-->
+
+<!--            <Output TaskParameter="ExitCode" PropertyName="NSwagExitCode" />-->
+<!--            <Output TaskParameter="ConsoleOutput" PropertyName="NSwagOutput" />-->
+<!--        </Exec>-->
+
+<!--        <Message Text="$(NSwagOutput)"-->
+<!--                 Condition="'$(NSwagExitCode)' == '0'"-->
+<!--                 Importance="low" />-->
+
+<!--        <Error Text="$(NSwagOutput)"-->
+<!--               Condition="'$(NSwagExitCode)' != '0'" />-->
+<!--    </Target>-->
+
+<!--  dotnet tool run nswag run config.nswag /variables:Configuration=Debug-->
+</Project>
