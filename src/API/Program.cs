@@ -33,11 +33,11 @@ if (app.Environment.IsDevelopment())
 {
     await app.IdentityInitialiseDatabaseAsync();
     
-    // NSwag generates the OpenAPI document
-    app.UseOpenApi(options =>
-    {
-        options.Path = "/openapi/{documentName}.json";
-    });
+    //// NSwag generates the OpenAPI document
+    //app.UseOpenApi(options =>
+    //{
+    //    options.Path = "/openapi/{documentName}.json";
+    //});
 
     //// Scalar UI
     //app.MapScalarApiReference(options =>
@@ -53,6 +53,12 @@ else
 {
     app.UseHsts();
 }
+
+// NSwag generates the OpenAPI document
+app.UseOpenApi(options =>
+{
+    options.Path = "/openapi/{documentName}.json";
+});
 // Scalar UI
 app.MapScalarApiReference(options =>
 {

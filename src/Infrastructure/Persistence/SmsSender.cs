@@ -34,7 +34,7 @@ public sealed class SmsSender(
             _smsOptions.countrycode,
             _smsOptions.cli,
             _smsOptions.messagetype,
-            message);
+            message, "0", "1");
 
         using var response = await http.PostAsJsonAsync(_smsOptions.url, payload, JsonOpts, ct);
         var body = await response.Content.ReadAsStringAsync(ct);

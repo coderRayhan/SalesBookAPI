@@ -21,7 +21,7 @@ public class Otp : EndpointGroupBase
 
         group.MapPost("Verify", VerifyOtp)
             .WithName("VerifyOtp")
-            .Produces<AuthenticatedResponse>()
+            .Produces<AuthenticatedResponse>(StatusCodes.Status200OK)
             .Produces<ProblemDetails>(StatusCodes.Status400BadRequest);
     }
 
