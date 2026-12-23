@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Sales;
 using Domain.Entities.SuperAdmin;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,10 @@ public interface IApplicationDbContext
 	#region Common Setup
 	DbSet<Lookup> Lookups { get; }
 	DbSet<LookupDetails> LookupDetails { get; }
+	#endregion
+
+	#region Sales
+	public DbSet<Customer> Customers { get; set; }
 	#endregion
 
 	public DbSet<MenuSection> MenuSections { get; }

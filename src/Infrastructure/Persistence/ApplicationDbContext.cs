@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Domain.Entities.SuperAdmin;
+using Domain.Entities.Sales;
 
 namespace Infrastructure.Persistence;
 public sealed class ApplicationDbContext : DbContext, IApplicationDbContext
@@ -24,6 +25,8 @@ public sealed class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<MenuSectionItem> MenuSectionItems => Set<MenuSectionItem>();
     public DbSet<MenuSectionSubItem> MenuSectionSubItems => Set<MenuSectionSubItem>();
     public DbSet<IdempotencyKeyEntity> IdempotencyKeys => Set<IdempotencyKeyEntity>();
+
+    public DbSet<Customer> Customers => Set<Customer>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
