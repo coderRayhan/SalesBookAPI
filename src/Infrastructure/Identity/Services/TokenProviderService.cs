@@ -37,7 +37,7 @@ internal sealed class TokenProviderService(
         };
 
         if (user.ShopId is { } shopId && shopId != Guid.Empty)
-            claims.Add(new Claim("shopId", shopId.ToString()));
+            claims.Add(new Claim("shopId", shopId.ToString().ToUpper()));
 
         if (!string.IsNullOrEmpty(user.DeviceId))
             claims.Add(new Claim("deviceId", user.DeviceId));

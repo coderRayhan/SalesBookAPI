@@ -6,11 +6,10 @@ using Domain.Shared;
 
 namespace Application.Features.Customers.Queries;
 
-public sealed record GetCustomerListQuery(
-    IUser user)
-    : DataGridModel, ICacheableQuery<PaginatedResponse<CustomerResponse>>
+public sealed record GetCustomerListQuery()
+    : DataGridModel, ITenantCacheableQuery<PaginatedResponse<CustomerResponse>>
 {
-    public string CacheKey => $"Customers:{user.ShopId}_{PageNumber}_{PageSize}";
+    public string CacheKey => $"Customers:{PageNumber}_{PageSize}";
 }
 
 internal sealed class GetCustomerListQueryHandler(

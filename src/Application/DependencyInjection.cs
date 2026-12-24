@@ -33,6 +33,7 @@ public static class DependencyInjection
             //cfg.AddOpenBehavior(typeof(CacheInvalidationBehaviour<,>));
 
             cfg.AddOpenBehavior(typeof(LazyCachingBehaviour<,>));
+            cfg.AddOpenBehavior(typeof(TenantLazyCachingBahaviour<,>));
             cfg.AddOpenBehavior(typeof(LazyCacheInvalidationBehavior<,>));
 
         });
