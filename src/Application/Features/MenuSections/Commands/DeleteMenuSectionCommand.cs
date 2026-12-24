@@ -2,7 +2,6 @@
 using Application.Common.Abstractions.Caching;
 using Application.Common.Abstractions.Contracts;
 using Application.Common.Constants;
-using Application.Common.Events;
 using Domain.Shared;
 using MediatR;
 
@@ -14,8 +13,7 @@ public sealed record DeleteMenuSectionCommand(Guid Id)
 }
 
 internal sealed class DeleteMenuSectionCommandHandler(
-    IApplicationDbContext dbContext,
-    IPublisher publisher)
+    IApplicationDbContext dbContext)
     : ICommandHandler<DeleteMenuSectionCommand>
 {
     public async Task<Result> Handle(DeleteMenuSectionCommand request, CancellationToken cancellationToken)
@@ -28,8 +26,6 @@ internal sealed class DeleteMenuSectionCommandHandler(
         dbContext.MenuSections.Remove(entity);
 
         await dbContext.SaveChangesAsync(cancellationToken);
-
-        // await publisher.Publish(new CacheInvalidationEvent() { CacheKey = AppCacheKeys.LookupDetails });
         
         return Result.Success();
     }

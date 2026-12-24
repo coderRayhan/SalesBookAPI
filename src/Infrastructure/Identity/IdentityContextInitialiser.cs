@@ -97,7 +97,7 @@ internal sealed class IdentityContextInitialiser(
         if (roleManager.Roles.All(e => e.Name != owner.Name)) await roleManager.CreateAsync(owner);
 
         // get permissions
-        var features = PermissionConstant.GetAllNestedModule(typeof(PermissionConstant.Shop));
+        var features = PermissionConstant.GetAllNestedModule(typeof(PermissionConstant.Sales));
 
         var permissions = PermissionConstant.GetPermissionsForModules(features);
 

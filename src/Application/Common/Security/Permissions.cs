@@ -138,7 +138,7 @@ public static class Permissions
         }
     }
 
-    public static class Shop
+    public static class Sales
     {
         public static class Customers
         {

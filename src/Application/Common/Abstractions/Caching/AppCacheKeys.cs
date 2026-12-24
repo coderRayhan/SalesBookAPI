@@ -9,4 +9,5 @@ public static class AppCacheKeys
     public const string MenuSectionsDropdown = "MenuSections:Dropdown";
     public const string MenuSectionItems = nameof(MenuSectionItems);
     public const string AppUsers = nameof(AppUsers);
+    public const string Customers = nameof(Customers);
 }

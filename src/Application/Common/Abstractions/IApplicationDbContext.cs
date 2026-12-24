@@ -12,7 +12,7 @@ public interface IApplicationDbContext
 	#endregion
 
 	#region Sales
-	public DbSet<Customer> Customers { get; set; }
+	public DbSet<Customer> Customers { get; }
 	#endregion
 
 	public DbSet<MenuSection> MenuSections { get; }

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Application.Common.Abstractions.Contracts;
+﻿namespace Application.Common.Abstractions.Contracts;
 public interface ICacheInvalidatorCommand : ICommand, IBaseCacheInvalidatorCommand
 {
 }
@@ -12,6 +6,16 @@ public interface ICacheInvalidatorCommand : ICommand, IBaseCacheInvalidatorComma
 public interface ICacheInvalidatorCommand<TResponse> : ICommand<TResponse>, IBaseCacheInvalidatorCommand
 {
 }
+
+public interface ITenantCacheInvalidatorCommand : ICommand, IBaseCacheInvalidatorCommand
+{
+}
+
+public interface ITenantCacheInvalidatorCommand<TResponse> : ICommand<TResponse>, IBaseCacheInvalidatorCommand
+{
+}
+
+
 
 public interface IBaseCacheInvalidatorCommand
 {
