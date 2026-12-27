@@ -16,5 +16,11 @@ internal sealed class CustomerConfiguration :
         builder.Property(c => c.PhoneNumber)
             .IsRequired()
             .HasMaxLength(11);
+
+        builder.HasAlternateKey(x => new
+        {
+            x.ShopId,
+            x.Id
+        });
     }
 }

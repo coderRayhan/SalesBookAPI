@@ -24,6 +24,7 @@
 
     <ItemGroup>
         <Folder Include="Common\Abstractions\Dapper\" />
+        <Folder Include="Features\Sales\Validators\" />
     </ItemGroup>
 
     <ItemGroup>

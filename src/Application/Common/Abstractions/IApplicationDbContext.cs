@@ -13,9 +13,11 @@ public interface IApplicationDbContext
 
 	#region Sales
 	public DbSet<Customer> Customers { get; }
-	#endregion
+    public DbSet<Sale> Sales { get; }
+    public DbSet<SaleItem> SaleItems { get; }
+    #endregion
 
-	public DbSet<MenuSection> MenuSections { get; }
+    public DbSet<MenuSection> MenuSections { get; }
 	public DbSet<MenuSectionItem> MenuSectionItems { get; }
 	public DbSet<MenuSectionSubItem> MenuSectionSubItems { get; }
 	public DbSet<IdempotencyKeyEntity> IdempotencyKeys { get; }

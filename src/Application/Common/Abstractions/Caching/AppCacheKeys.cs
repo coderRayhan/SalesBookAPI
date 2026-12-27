@@ -10,4 +10,5 @@ public static class AppCacheKeys
     public const string MenuSectionItems = nameof(MenuSectionItems);
     public const string AppUsers = nameof(AppUsers);
     public const string Customers = nameof(Customers);
+    public const string Sales = nameof(Sales);
 }

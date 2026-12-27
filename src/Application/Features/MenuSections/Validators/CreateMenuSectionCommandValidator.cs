@@ -1,5 +1,4 @@
-﻿using Application.Features.Lookups.Commands;
-using Application.Features.MenuSections.Commands;
+﻿using Application.Features.MenuSections.Commands;
 
 namespace Application.Features.MenuSections.Validators;
 internal class CreateMenuSectionCommandValidator

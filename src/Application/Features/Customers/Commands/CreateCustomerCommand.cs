@@ -25,6 +25,7 @@ internal sealed class CreateCustomerCommandHandler(
     public async Task<Result<Guid>> Handle(CreateCustomerCommand request, CancellationToken cancellationToken)
     {
         var entity = request.Adapt<Customer>();
+        entity.IsActive = true;
         var res = await dbContext.Customers.AddAsync(entity);
         await dbContext.SaveChangesAsync(cancellationToken);
         return Result.Success(entity.Id);

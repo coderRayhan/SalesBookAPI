@@ -19,31 +19,31 @@ public sealed class Customers : EndpointGroupBase
         group.MapPost("GetAll", GetAll)
             .WithName("GetCustomers")
             .Produces<PaginatedList<CustomerResponse>>(StatusCodes.Status200OK)
-            .RequireAuthorization(Permissions.Sales.Customers.View);
+            .RequireAuthorization(Permissions.SalesModule.Customers.View);
 
         group.MapGet("Get/{id:Guid}", Get)
             .WithName("GetCustomer")
             .Produces<CustomerResponse>(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status400BadRequest)
-            .RequireAuthorization(Permissions.Sales.Customers.View);
+            .RequireAuthorization(Permissions.SalesModule.Customers.View);
 
         group.MapPost("Create", Create)
             .WithName("CreateCustomer")
             .Produces<Guid>(StatusCodes.Status201Created)
             .Produces<ProblemDetails>(StatusCodes.Status400BadRequest)
-            .RequireAuthorization(Permissions.Sales.Customers.Create);
+            .RequireAuthorization(Permissions.SalesModule.Customers.Create);
 
         group.MapPut("Update", Update)
             .WithName("UpdateCustomer")
             .Produces(StatusCodes.Status200OK)
             .WithProblemResponses()
-            .RequireAuthorization(Permissions.Sales.Customers.Edit);
+            .RequireAuthorization(Permissions.SalesModule.Customers.Edit);
 
         group.MapDelete("Delete", Delete)
             .WithName("DeleteCustomer")
             .Produces(StatusCodes.Status204NoContent)
             .WithProblemResponses()
-        .RequireAuthorization(Permissions.Sales.Customers.Delete);
+        .RequireAuthorization(Permissions.SalesModule.Customers.Delete);
     }
 
     private async Task<IResult> GetAll(

@@ -10,7 +10,7 @@ using System.Text.Json.Serialization;
 namespace Application.Common.Behaviours;
 
 internal sealed class TenantLazyCachingBahaviour<TRequest, TResponse>(
-    IDistributedCacheService cacheService,
+    ILazyCacheService cacheService,
     IUser user,
     ILogger<TenantLazyCachingBahaviour<TRequest, TResponse>> logger)
     : IPipelineBehavior<TRequest, TResponse>

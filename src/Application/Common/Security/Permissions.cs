@@ -138,7 +138,7 @@ public static class Permissions
         }
     }
 
-    public static class Sales
+    public static class SalesModule
     {
         public static class Customers
         {
@@ -146,6 +146,14 @@ public static class Permissions
             public const string Create = "Permissions.Customers.Create";
             public const string Edit = "Permissions.Customers.Edit";
             public const string Delete = "Permissions.Customers.Delete";
+        }
+
+        public static class Sales
+        {
+            public const string View = "Permissions.Sales.View";
+            public const string Create = "Permissions.Sales.Create";
+            public const string Edit = "Permissions.Sales.Edit";
+            public const string Delete = "Permissions.Sales.Delete";
         }
     }
 }

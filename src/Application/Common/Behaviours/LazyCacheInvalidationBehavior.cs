@@ -19,6 +19,8 @@ internal sealed class LazyCacheInvalidationBehavior<TRequest, TResponse>(
         RequestHandlerDelegate<TResponse> next,
         CancellationToken cancellationToken)
     {
+        var type = typeof(TRequest);
+        var restype = typeof(TResponse);
         var response = await next().ConfigureAwait(false);
 
         // Skip invalidation if the command failed.

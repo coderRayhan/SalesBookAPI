@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261224085258_CustomersEntityAdded";
+    public override string LastMigrationId => "20261227094124_SalesEntityAdded";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -238,7 +238,127 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasAlternateKey("ShopId", "Id");
+
                 b.ToTable("Customers");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Sales.Sale", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("CreatedBy")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<Guid>("CustomerId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<decimal>("DiscountAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<decimal>("GrandTotal")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("InvoiceNumber")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("IsDeleted")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime?>("LastModified")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("LastModifiedBy")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<DateTime>("SaleDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<Guid>("ShopId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<decimal>("TotalAmount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CustomerId");
+
+                b.HasIndex("ShopId", "InvoiceNumber")
+                    .IsUnique();
+
+                b.ToTable("Sales");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Sales.SaleItem", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("CreatedBy")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("IsDeleted")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime?>("LastModified")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("LastModifiedBy")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<decimal>("LineTotal")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("ProductName")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<decimal>("Quantity")
+                    .HasPrecision(18, 3)
+                    .HasColumnType("decimal(18,3)");
+
+                b.Property<Guid>("SaleId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("ShopId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<decimal>("UnitPrice")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("SaleId");
+
+                b.ToTable("SaleItems");
             });
 
         modelBuilder.Entity("Domain.Entities.SuperAdmin.MenuSection", b =>
@@ -400,6 +520,28 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("MenuSectionSubItems");
             });
 
+        modelBuilder.Entity("Domain.Entities.Sales.Sale", b =>
+            {
+                b.HasOne("Domain.Entities.Sales.Customer", "Customer")
+                    .WithMany()
+                    .HasForeignKey("CustomerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Customer");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Sales.SaleItem", b =>
+            {
+                b.HasOne("Domain.Entities.Sales.Sale", "Sale")
+                    .WithMany("Items")
+                    .HasForeignKey("SaleId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Sale");
+            });
+
         modelBuilder.Entity("Domain.Entities.SuperAdmin.MenuSectionItem", b =>
             {
                 b.HasOne("Domain.Entities.SuperAdmin.MenuSection", null)
@@ -416,6 +558,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("MenuSectionItemId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("Domain.Entities.Sales.Sale", b =>
+            {
+                b.Navigation("Items");
             });
 
         modelBuilder.Entity("Domain.Entities.SuperAdmin.MenuSection", b =>

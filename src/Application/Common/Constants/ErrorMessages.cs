@@ -26,4 +26,11 @@ public static class ErrorMessages
     public const string INVALID_OTP = "The code is invalid or has expired.";
 
     #endregion
+
+    #region Sales
+    public const string AtleastOneSaleItemRequired = "At least one sale item is required.";
+    public const string InvalidSaleItem = "Invalid sale item information.";
+    public const string InvalidDiscountAmount = "Invalid discount amount.";
+    public const string CustomerNotFound = "Customer not found.";
+    #endregion
 }
