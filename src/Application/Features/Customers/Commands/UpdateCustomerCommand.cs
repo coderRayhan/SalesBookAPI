@@ -4,6 +4,7 @@ using Application.Common.Abstractions.Contracts;
 using Application.Common.Abstractions.Identity;
 using Application.Common.Constants;
 using Domain.Shared;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Customers.Commands
 {
@@ -15,6 +16,7 @@ namespace Application.Features.Customers.Commands
         )
         : ITenantCacheInvalidatorCommand
     {
+        [JsonIgnore]
         public string[] CacheKeys => [AppCacheKeys.Customers];
     }
 

@@ -1,9 +1,9 @@
 ﻿using Application.Common.Abstractions;
 using Application.Common.Abstractions.Caching;
 using Application.Common.Abstractions.Contracts;
-using Application.Common.Abstractions.Identity;
 using Application.Common.Constants;
 using Domain.Shared;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Customers.Commands;
 
@@ -11,7 +11,7 @@ public sealed record DeleteCustomerCommand(
     Guid Id)
     : ITenantCacheInvalidatorCommand
 {
-
+    [JsonIgnore]
     public string[] CacheKeys => [AppCacheKeys.Customers];
 }
 

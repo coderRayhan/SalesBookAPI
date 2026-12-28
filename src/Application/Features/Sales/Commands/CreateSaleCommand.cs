@@ -6,6 +6,7 @@ using Application.Common.Constants;
 using Domain.Entities.Sales;
 using Domain.Shared;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Sales.Commands;
 
@@ -17,11 +18,13 @@ public sealed record SaleItemRequest(
 public sealed record CreateSaleCommand(
     Guid CustomerId,
     DateTime SaleDate,
+    string InvoiceNumber,
     decimal DiscountAmount,
     string? Notes,
     List<SaleItemRequest> Items
 ) : ITenantCacheInvalidatorCommand<Guid>
 {
+    [JsonIgnore]
     public string[] CacheKeys => [AppCacheKeys.Sales];
 }
 
@@ -70,6 +73,7 @@ public sealed class CreateSaleCommandHandler(
         {
             CustomerId = request.CustomerId,
             SaleDate = request.SaleDate,
+            InvoiceNumber = request.InvoiceNumber,
             TotalAmount = totalAmount,
             DiscountAmount = request.DiscountAmount,
             GrandTotal = totalAmount - request.DiscountAmount,

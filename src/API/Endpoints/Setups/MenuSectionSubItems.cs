@@ -12,25 +12,25 @@ public sealed class MenuSectionSubItems : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        var group = app.MapGroup(this);
+        //var group = app.MapGroup(this);
 
-        group.MapPost("Create", Create)
-            .WithName("CreateMenuSectionSubItem")
-            .Produces<Guid>(StatusCodes.Status201Created)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionSubItems.Create);
+        //group.MapPost("Create", Create)
+        //    .WithName("CreateMenuSectionSubItem")
+        //    .Produces<Guid>(StatusCodes.Status201Created)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionSubItems.Create);
 
-        group.MapPut("Update", Update)
-            .WithName("UpdateMenuSectionSubItem")
-            .Produces(StatusCodes.Status200OK)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionSubItems.Edit);
+        //group.MapPut("Update", Update)
+        //    .WithName("UpdateMenuSectionSubItem")
+        //    .Produces(StatusCodes.Status200OK)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionSubItems.Edit);
 
-        group.MapDelete("Delete", Delete)
-            .WithName("DeleteMenuSectionSubItem")
-            .Produces(StatusCodes.Status204NoContent)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionSubItems.Delete);
+        //group.MapDelete("Delete", Delete)
+        //    .WithName("DeleteMenuSectionSubItem")
+        //    .Produces(StatusCodes.Status204NoContent)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionSubItems.Delete);
     }
 
     private async Task<IResult> Create(ISender sender, [FromBody] CreateMenuSectionSubItemCommand command)

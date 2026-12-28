@@ -1,32 +1,30 @@
-﻿using Application.Common.Exceptions;
+﻿
+using Application.Common.Exceptions;
+using Application.Common.Models;
 using Ardalis.GuardClauses;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 
 namespace API.Middlewares;
 
-public class CustomExceptionHandler : IExceptionHandler
+public sealed class CustomExceptionHandler : IExceptionHandler
 {
-    private readonly Dictionary<Type, Func<HttpContext, Exception, Task>> _exceptionHandlers;
-
     private readonly ILogger<CustomExceptionHandler> _logger;
 
-    public CustomExceptionHandler(ILogger<CustomExceptionHandler> logger)
+    private readonly Dictionary<Type, Func<HttpContext, Exception, Task>>
+        _exceptionHandlers;
+
+    public CustomExceptionHandler(
+        ILogger<CustomExceptionHandler> logger)
     {
-        //Register known exception types and handlers
+        _logger = logger;
+
         _exceptionHandlers = new()
         {
-            { typeof(ValidationException),
-              HandleValidationException },
-
-            {typeof(NotFoundException), HandleNotFoundException },
-
-            {typeof (UnauthorizedAccessException), HandleUnauthorizedAccessException },
-
-            {typeof(ForbiddenAccessException), HandleForbiddenAccessException }
+            { typeof(ValidationException), HandleValidationException },
+            { typeof(NotFoundException), HandleNotFoundException },
+            { typeof(UnauthorizedAccessException), HandleUnauthorizedAccessException },
+            { typeof(ForbiddenAccessException), HandleForbiddenAccessException }
         };
-
-        _logger = logger;
     }
 
     public async ValueTask<bool> TryHandleAsync(
@@ -36,76 +34,94 @@ public class CustomExceptionHandler : IExceptionHandler
     {
         var exceptionType = exception.GetType();
 
-        if (_exceptionHandlers.ContainsKey(exceptionType))
+        if (!_exceptionHandlers.TryGetValue(
+            exceptionType, out var handler))
         {
-            await _exceptionHandlers[exceptionType].Invoke(httpContext, exception);
-
-            _logger.LogError(exception, "Exception occured: {Message}", exception.Message);
-
-            return true;
+            return false;
         }
 
-        return false;
+        _logger.LogWarning(
+            exception,
+            "Exception occurred: {Message}",
+            exception.Message);
+
+        await handler(httpContext, exception);
+
+        return true;
     }
 
-    private async Task HandleValidationException(
-        HttpContext httpContext,
+    private static async Task HandleValidationException(
+        HttpContext context,
         Exception ex)
     {
         var exception = (ValidationException)ex;
 
-        httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+        var errors = exception.Errors
+            .SelectMany(error => error.Value.Select(message =>
+                new ApiError(
+                    error.Key,
+                    "Validation",
+                    message)))
+            .ToList();
 
-        await httpContext.Response.WriteAsJsonAsync(new ValidationProblemDetails(exception.Errors)
-        {
-            Status = StatusCodes.Status400BadRequest,
-            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.1"
-        });
+        await WriteResponse(
+            context,
+            StatusCodes.Status400BadRequest,
+            "Validation failed",
+            errors);
     }
 
-    private async Task HandleNotFoundException(
-        HttpContext httpContext,
+    private static async Task HandleNotFoundException(
+        HttpContext context,
         Exception ex)
     {
-        var exception = (NotFoundException)ex;
-
-        httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
-
-        await httpContext.Response.WriteAsJsonAsync(new ProblemDetails()
-        {
-            Status = StatusCodes.Status404NotFound,
-            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.4",
-            Title = "The specified resource was not found.",
-            Detail = exception.Message
-        });
+        await WriteResponse(
+            context,
+            StatusCodes.Status404NotFound,
+            "The specified resource was not found.",
+            new[]
+            {
+                new ApiError(
+                    string.Empty,
+                    "NotFound",
+                    ex.Message)
+            });
     }
 
-    private async Task HandleUnauthorizedAccessException(
-        HttpContext httpContext,
+    private static async Task HandleUnauthorizedAccessException(
+        HttpContext context,
         Exception ex)
     {
-        httpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
-
-        await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
-        {
-            Status = StatusCodes.Status401Unauthorized,
-            Title = "Unauthorized",
-            Type = "https://tools.ietf.org/html/rfc7235#section-3.1"
-        });
-
+        await WriteResponse(
+            context,
+            StatusCodes.Status401Unauthorized,
+            "Unauthorized");
     }
 
-    private async Task HandleForbiddenAccessException(
-        HttpContext httpContext,
+    private static async Task HandleForbiddenAccessException(
+        HttpContext context,
         Exception ex)
     {
-        httpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
+        await WriteResponse(
+            context,
+            StatusCodes.Status403Forbidden,
+            "Forbidden");
+    }
 
-        await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
-        {
-            Status = StatusCodes.Status403Forbidden,
-            Title = "Forbidden",
-            Type = "https://tools.ietf.org/html/rfc7231#section-6.5.3"
-        });
+    private static async Task WriteResponse(
+        HttpContext context,
+        int statusCode,
+        string message,
+        IEnumerable<ApiError>? errors = null)
+    {
+        context.Response.StatusCode = statusCode;
+
+        await context.Response.WriteAsJsonAsync(
+            new ApiResponse<object>(
+                false,
+                message,
+                null,
+                errors),
+            context.RequestAborted);
     }
 }

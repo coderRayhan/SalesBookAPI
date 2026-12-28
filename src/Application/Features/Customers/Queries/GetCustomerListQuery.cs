@@ -3,12 +3,14 @@ using Application.Common.Abstractions.Contracts;
 using Application.Common.Abstractions.Identity;
 using Application.Common.DapperQueries;
 using Domain.Shared;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Customers.Queries;
 
 public sealed record GetCustomerListQuery()
     : DataGridModel, ITenantCacheableQuery<PaginatedResponse<CustomerResponse>>
 {
+    [JsonIgnore]
     public string CacheKey => $"Customers:{PageNumber}_{PageSize}";
 }
 

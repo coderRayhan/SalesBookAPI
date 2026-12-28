@@ -3,16 +3,18 @@ using Application.Common.Abstractions.Contracts;
 using Application.Common.Constants;
 using Domain.Shared;
 using Mapster;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Customers.Queries;
 
 public sealed record GetCustomerByIdQuery(Guid? Id)
     : ICacheableQuery<CustomerResponse>
 {
+    [JsonIgnore]
     public string CacheKey => $"Customer_{Id}";
-
+    [JsonIgnore]
     public TimeSpan? Expiration => null;
-
+    [JsonIgnore]
     public bool? AllowCache => null;
 }
 

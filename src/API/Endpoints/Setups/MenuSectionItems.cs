@@ -14,37 +14,37 @@ public sealed class MenuSectionItems : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        var group = app.MapGroup(this);
+        //var group = app.MapGroup(this);
 
-        group.MapPost("GetAll", GetAll)
-            .WithName("GetMenuSectionItems")
-            .Produces<PaginatedResponse<MenuSectionItemResponse>>(StatusCodes.Status200OK)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionItems.View);
+        //group.MapPost("GetAll", GetAll)
+        //    .WithName("GetMenuSectionItems")
+        //    .Produces<PaginatedResponse<MenuSectionItemResponse>>(StatusCodes.Status200OK)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionItems.View);
 
-        group.MapGet("GetMenuSectionItem/{id:Guid}", Get)
-            .WithName("GetMenuSectionItem")
-            .Produces<MenuSectionItemResponse>(StatusCodes.Status200OK)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionItems.View);
+        //group.MapGet("GetMenuSectionItem/{id:Guid}", Get)
+        //    .WithName("GetMenuSectionItem")
+        //    .Produces<MenuSectionItemResponse>(StatusCodes.Status200OK)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionItems.View);
 
-        group.MapPost("Create", Create)
-            .WithName("CreateMenuSectionItem")
-            .Produces<Guid>(StatusCodes.Status201Created)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionItems.Create);
+        //group.MapPost("Create", Create)
+        //    .WithName("CreateMenuSectionItem")
+        //    .Produces<Guid>(StatusCodes.Status201Created)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionItems.Create);
 
-        group.MapPut("Update", Update)
-            .WithName("UpdateMenuSectionItem")
-            .Produces(StatusCodes.Status200OK)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionItems.Edit);
+        //group.MapPut("Update", Update)
+        //    .WithName("UpdateMenuSectionItem")
+        //    .Produces(StatusCodes.Status200OK)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionItems.Edit);
 
-        group.MapDelete("Delete", Delete)
-            .WithName("DeleteMenuSectionItem")
-            .Produces(StatusCodes.Status204NoContent)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.Admin.MenuSectionItems.Delete);
+        //group.MapDelete("Delete", Delete)
+        //    .WithName("DeleteMenuSectionItem")
+        //    .Produces(StatusCodes.Status204NoContent)
+        //    .WithProblemResponses()
+        //    .RequireAuthorization(Permissions.Admin.MenuSectionItems.Delete);
     }
 
     private async Task<IResult> GetAll(ISender sender, 

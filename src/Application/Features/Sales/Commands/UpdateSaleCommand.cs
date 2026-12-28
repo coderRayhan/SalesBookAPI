@@ -6,6 +6,7 @@ using Application.Common.Constants;
 using Domain.Entities.Sales;
 using Domain.Shared;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Sales.Commands;
 
@@ -18,6 +19,7 @@ public sealed record UpdateSaleCommand(
     List<SaleItemRequest> Items
 ) : ITenantCacheInvalidatorCommand
 {
+    [JsonIgnore]
     public string[] CacheKeys => [AppCacheKeys.Sales];
 }
 

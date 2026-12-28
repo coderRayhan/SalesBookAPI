@@ -5,6 +5,7 @@ using Application.Common.Abstractions.Identity;
 using Application.Common.Constants;
 using Domain.Shared;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace Application.Features.Sales.Commands;
 
@@ -12,6 +13,7 @@ public sealed record DeleteSaleCommand(
     Guid SaleId
 ) : ITenantCacheInvalidatorCommand
 {
+    [JsonIgnore]
     public string[] CacheKeys => [AppCacheKeys.Sales];
 }
 

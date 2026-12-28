@@ -7,12 +7,12 @@ using Domain.Shared;
 namespace Application.Features.Sales.Queries;
 
 public sealed record GetSaleListQuery
-    : DataGridModel, ITenantCacheableQuery<PaginatedResponse<SalesListResponse>>
+    : DataGridModel, IQuery<PaginatedResponse<SalesListResponse>>
 {
     public Guid? CustomerId { get; set; }
     public DateTime? FromDate { get; set; }
     public DateTime? ToDate { get; set; }
-    public string CacheKey => $"Sales:{PageNumber}_{PageSize}";
+    //public string CacheKey => $"Sales:{PageNumber}_{PageSize}";
 }
 
 internal sealed class GetSaleListQueryHandler(

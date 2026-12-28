@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Application.Common.Abstractions;
+using Application.Common.Models;
 using Domain.Entities.Identity;
 using Domain.Shared;
 using Infrastructure.Identity.Model;
@@ -39,7 +40,9 @@ public sealed class OtpService(
             Created = now
         });
         await context.SaveChangesAsync(ct);
-        var res = await sms.SendAsync(phone, $"Your verification code is {code}", ct);
+        //var res = await sms.SendAsync(phone, $"Your verification code is {code}", ct);
+        var res = new SmsApiResponse();
+        res.Code = code;
         return Result.Success(res);
     }
 

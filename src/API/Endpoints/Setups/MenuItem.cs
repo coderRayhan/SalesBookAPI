@@ -10,13 +10,13 @@ public sealed class MenuItem : EndpointGroupBase
 {
     public override void Map(WebApplication app)
     {
-        var group = app.MapGroup(this);
+        //var group = app.MapGroup(this);
 
-        group.MapGet("GetMenuItem", GetMenuItem)
-            .WithName("GetMenuItem")
-            .Produces<List<SideBar>>(StatusCodes.Status200OK)
-            .Produces(StatusCodes.Status400BadRequest)
-        .RequireAuthorization(Permissions.Admin.MenuItems.View);
+        //group.MapGet("GetMenuItem", GetMenuItem)
+        //    .WithName("GetMenuItem")
+        //    .Produces<List<SideBar>>(StatusCodes.Status200OK)
+        //    .Produces(StatusCodes.Status400BadRequest)
+        //.RequireAuthorization(Permissions.Admin.MenuItems.View);
         
     }
     

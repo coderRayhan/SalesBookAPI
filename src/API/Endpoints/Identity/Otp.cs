@@ -31,7 +31,7 @@ public class Otp : EndpointGroupBase
     {
         var result = await sender.Send(command);
         return result.Match(
-            () => TypedResults.Ok(),
+            () => TypedResults.Ok(result),
             result.ToProblemDetails);
     }
 

@@ -2,9 +2,19 @@ using API.Extensions;
 using Application.Common.Abstractions;
 using Infrastructure.Identity;
 using Scalar.AspNetCore;
+using Serilog;
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .WriteTo.File("Logs/startup-.txt", rollingInterval: RollingInterval.Day)
+    .CreateBootstrapLogger();
 
 const string CORS_POLICY = "Cors-Policy";
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .ReadFrom.Services(services));
 
 // Add services to the container.
 builder.Services.AddCors(options =>
@@ -27,6 +37,7 @@ builder.Services.AddWebServices();
 var app = builder.Build();
 
 ServiceLocator.ServiceProvider = app.Services;
+app.UseSerilogRequestLogging(); // one summary line per HTTP request
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

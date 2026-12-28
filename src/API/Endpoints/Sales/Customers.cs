@@ -1,10 +1,10 @@
-﻿using API.Extensions;
+﻿
+using API.Extensions;
 using API.Infrastructure;
 using Application.Common.Models;
 using Application.Common.Security;
 using Application.Features.Customers.Commands;
 using Application.Features.Customers.Queries;
-using Domain.Shared;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,63 +18,84 @@ public sealed class Customers : EndpointGroupBase
 
         group.MapPost("GetAll", GetAll)
             .WithName("GetCustomers")
-            .Produces<PaginatedList<CustomerResponse>>(StatusCodes.Status200OK)
-            .RequireAuthorization(Permissions.SalesModule.Customers.View);
+            .Produces<ApiResponse<PaginatedList<CustomerResponse>>>(
+                StatusCodes.Status200OK)
+            .WithProblemApiResponses<PaginatedList<CustomerResponse>>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.View);
 
         group.MapGet("Get/{id:Guid}", Get)
             .WithName("GetCustomer")
-            .Produces<CustomerResponse>(StatusCodes.Status200OK)
-            .Produces(StatusCodes.Status400BadRequest)
-            .RequireAuthorization(Permissions.SalesModule.Customers.View);
+            .Produces<ApiResponse<CustomerResponse>>(
+                StatusCodes.Status200OK)
+            .WithProblemApiResponses<CustomerResponse>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.View);
 
         group.MapPost("Create", Create)
             .WithName("CreateCustomer")
-            .Produces<Guid>(StatusCodes.Status201Created)
-            .Produces<ProblemDetails>(StatusCodes.Status400BadRequest)
-            .RequireAuthorization(Permissions.SalesModule.Customers.Create);
+            .Produces<ApiResponse<Guid>>(
+                StatusCodes.Status201Created)
+            .WithProblemApiResponses<Guid>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.Create);
 
         group.MapPut("Update", Update)
             .WithName("UpdateCustomer")
-            .Produces(StatusCodes.Status200OK)
-            .WithProblemResponses()
-            .RequireAuthorization(Permissions.SalesModule.Customers.Edit);
+            .Produces<ApiResponse<object>>(
+                StatusCodes.Status200OK)
+            .WithProblemApiResponses<object>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.Edit);
 
         group.MapDelete("Delete", Delete)
             .WithName("DeleteCustomer")
             .Produces(StatusCodes.Status204NoContent)
-            .WithProblemResponses()
-        .RequireAuthorization(Permissions.SalesModule.Customers.Delete);
+            .WithProblemApiResponses<object>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.Delete);
     }
 
-    private async Task<IResult> GetAll(
+    private static async Task<IResult> GetAll(
         ISender sender,
         [FromBody] GetCustomerListQuery query)
     {
         var result = await sender.Send(query);
-        return TypedResults.Ok(result.Value);
+
+        return result.ToApiResult(
+            "Customers retrieved successfully");
     }
 
-    private async Task<IResult> Get(ISender sender, Guid Id)
+    private static async Task<IResult> Get(
+        ISender sender,
+        Guid id)
     {
-        var result = await sender.Send(new GetCustomerByIdQuery(Id));
-        return TypedResults.Ok(result.Value);
+        var result = await sender.Send(
+            new GetCustomerByIdQuery(id));
+
+        return result.ToApiResult(
+            "Customer retrieved successfully");
     }
-    private async Task<IResult> Create(ISender sender, [FromBody] CreateCustomerCommand command)
+
+    private static async Task<IResult> Create(
+        ISender sender,
+        [FromBody] CreateCustomerCommand command)
     {
         var result = await sender.Send(command);
 
-        return result.Match(
-            onSuccess: () => Results.CreatedAtRoute("GetCustomer", new { id = result.Value }),
-            onFailure: result.ToProblemDetails);
+        return result.ToApiResult(
+            "Customer created successfully",
+            StatusCodes.Status201Created);
     }
 
-    private async Task<IResult> Update(ISender sender, [FromBody] UpdateCustomerCommand command)
+    private static async Task<IResult> Update(
+        ISender sender,
+        [FromBody] UpdateCustomerCommand command)
     {
         var result = await sender.Send(command);
 
-        return result.Match(
-            onSuccess: () => Results.Ok(),
-            onFailure: result.ToProblemDetails);
+        return result.ToApiResult(
+            "Customer updated successfully");
     }
 
     private static async Task<IResult> Delete(
@@ -84,8 +105,8 @@ public sealed class Customers : EndpointGroupBase
         var result = await sender.Send(
             new DeleteCustomerCommand(id));
 
-        return result.Match(
-            onSuccess: Results.NoContent,
-            onFailure: result.ToProblemDetails);
+        return result.ToApiResult(
+            "Customer deleted successfully",
+            StatusCodes.Status204NoContent);
     }
 }
