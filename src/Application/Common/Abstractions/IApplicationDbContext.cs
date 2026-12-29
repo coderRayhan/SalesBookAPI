@@ -15,6 +15,7 @@ public interface IApplicationDbContext
 	public DbSet<Customer> Customers { get; }
     public DbSet<Sale> Sales { get; }
     public DbSet<SaleItem> SaleItems { get; }
+    public DbSet<CustomerPayment> CustomerPayments { get; }
     #endregion
 
     public DbSet<MenuSection> MenuSections { get; }

@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227094124_SalesEntityAdded";
+    public override string LastMigrationId => "20261229083134_CustomerPaymentAdded";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -238,9 +238,59 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasAlternateKey("ShopId", "Id");
-
                 b.ToTable("Customers");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Sales.CustomerPayment", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<decimal>("Amount")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("CreatedBy")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<Guid>("CustomerId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<bool>("IsDeleted")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime?>("LastModified")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("LastModifiedBy")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<DateTime>("PaymentDate")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("PaymentMethod")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.Property<Guid>("ShopId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ShopId", "CustomerId");
+
+                b.ToTable("CustomerPayments");
             });
 
         modelBuilder.Entity("Domain.Entities.Sales.Sale", b =>
@@ -518,6 +568,18 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("MenuSectionItemId");
 
                 b.ToTable("MenuSectionSubItems");
+            });
+
+        modelBuilder.Entity("Domain.Entities.Sales.CustomerPayment", b =>
+            {
+                b.HasOne("Domain.Entities.Sales.Customer", "Customer")
+                    .WithMany()
+                    .HasForeignKey("ShopId", "CustomerId")
+                    .HasPrincipalKey("ShopId", "Id")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Customer");
             });
 
         modelBuilder.Entity("Domain.Entities.Sales.Sale", b =>

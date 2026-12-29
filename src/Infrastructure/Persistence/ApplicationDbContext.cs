@@ -27,6 +27,8 @@ public sealed class ApplicationDbContext : DbContext, IApplicationDbContext
 
     public DbSet<SaleItem> SaleItems => Set<SaleItem>();
 
+    public DbSet<CustomerPayment> CustomerPayments => Set<CustomerPayment>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

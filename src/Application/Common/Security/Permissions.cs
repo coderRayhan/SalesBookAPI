@@ -155,5 +155,13 @@ public static class Permissions
             public const string Edit = "Permissions.Sales.Edit";
             public const string Delete = "Permissions.Sales.Delete";
         }
+
+        public static class CustomerPayments
+        {
+            public const string View = "Permissions.CustomerPayments.View";
+            public const string Create = "Permissions.CustomerPayments.Create";
+            public const string Edit = "Permissions.CustomerPayments.Edit";
+            public const string Delete = "Permissions.CustomerPayments.Delete";
+        }
     }
 }
