@@ -54,6 +54,22 @@ public sealed class Customers : EndpointGroupBase
             .WithProblemApiResponses<object>()
             .RequireAuthorization(
                 Permissions.SalesModule.Customers.Delete);
+
+        group.MapGet("GetCustomerSalesHistory/{customerId:Guid}", GetCustomerSalesHistory)
+            .WithName("GetCustomerSalesHistory")
+            .Produces<ApiResponse<CustomerSalesHistoryResponse>>(
+                StatusCodes.Status200OK)
+            .WithProblemApiResponses<CustomerSalesHistoryResponse>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.View);
+
+        group.MapGet("GetCustomerDropdownList", GetCustomerDropdownList)
+            .WithName("GetCustomerDropdownList")
+            .Produces<ApiResponse<IEnumerable<CustomerDropdownResponse>>>(
+                StatusCodes.Status200OK)
+            .WithProblemApiResponses<IEnumerable<CustomerDropdownResponse>>()
+            .RequireAuthorization(
+                Permissions.SalesModule.Customers.View);
     }
 
     private static async Task<IResult> GetAll(
@@ -108,5 +124,25 @@ public sealed class Customers : EndpointGroupBase
         return result.ToApiResult(
             "Customer deleted successfully",
             StatusCodes.Status204NoContent);
+    }
+
+    private static async Task<IResult> GetCustomerSalesHistory(
+        ISender sender,
+        Guid customerId)
+    {
+        var result = await sender.Send(
+            new GetCustomerSalesHistoryQuery(customerId));
+
+        return result.ToApiResult(
+            "Customer sales history retrieved successfully");
+    }
+    private static async Task<IResult> GetCustomerDropdownList(
+        ISender sender)
+    {
+        var result = await sender.Send(
+            new GetCustomerDropdownQuery());
+
+        return result.ToApiResult(
+            "Customer Dropdown list retrieved successfully");
     }
 }

@@ -36,6 +36,7 @@ internal sealed class GetSalesDashboardOverviewQueryHandler(
                 c.Id,
                 c.CustomerName,
                 c.PhoneNumber,
+                COALESCE(s.TotalSales, 0) TotalSales,
                 COALESCE(p.PaidAmount, 0) AS PaidAmount,
                 COALESCE(s.TotalSales, 0)
                     - COALESCE(p.PaidAmount, 0) AS DueAmount

@@ -33,6 +33,7 @@ public static class ErrorMessages
     public const string InvalidDiscountAmount = "Invalid discount amount.";
     public const string CustomerNotFound = "Customer not found.";
     public const string PaymentNotFound = "Payment not found.";
+    public const string CustomerWithThisPhoneNumberExist = "Customer with this phone number already exist.";
     public const string PaymentMustBeGreaterThanZero = "Payment amount must be greater than zero.";
     #endregion
 }
