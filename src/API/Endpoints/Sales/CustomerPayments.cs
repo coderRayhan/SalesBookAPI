@@ -31,6 +31,14 @@ public sealed class CustomerPayments : EndpointGroupBase
             .WithProblemApiResponses<CustomerPaymentResponse>()
             .RequireAuthorization(
                 Permissions.SalesModule.CustomerPayments.View);
+        
+        group.MapGet("GetPaymentListByCustomer/{customerId:Guid}", GetPaymentListByCustomer)
+            .WithName("GetCustomerPaymentByCustomerId")
+            .Produces<ApiResponse<IEnumerable<CustomerPaymentResponse>>>(
+                StatusCodes.Status200OK)
+            .WithProblemApiResponses<IEnumerable<CustomerPaymentResponse>>()
+            .RequireAuthorization(
+                Permissions.SalesModule.CustomerPayments.View);
 
         group.MapPost("Create", Create)
             .WithName("CreateCustomerPayment")
@@ -72,6 +80,16 @@ public sealed class CustomerPayments : EndpointGroupBase
     {
         var result = await sender.Send(
             new GetCustomerPaymentByIdQuery(id));
+
+        return result.ToApiResult(
+            "Customer payment retrieved successfully");
+    }
+    private static async Task<IResult> GetPaymentListByCustomer(
+        ISender sender,
+        Guid customerId)
+    {
+        var result = await sender.Send(
+            new GetCustomerPaymentListByCustomerIdQuery(customerId));
 
         return result.ToApiResult(
             "Customer payment retrieved successfully");

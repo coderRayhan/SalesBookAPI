@@ -19,7 +19,8 @@ public sealed record CreateSaleCommand(
     Guid CustomerId,
     DateTime SaleDate,
     string InvoiceNumber,
-    decimal DiscountAmount,
+    decimal? DiscountAmount,
+    decimal? PaidAmount,
     string? Notes,
     List<SaleItemRequest> Items
 ) : ITenantCacheInvalidatorCommand<Guid>
@@ -75,8 +76,8 @@ public sealed class CreateSaleCommandHandler(
             SaleDate = request.SaleDate,
             InvoiceNumber = request.InvoiceNumber,
             TotalAmount = totalAmount,
-            DiscountAmount = request.DiscountAmount,
-            GrandTotal = totalAmount - request.DiscountAmount,
+            DiscountAmount = request.DiscountAmount ?? 0,
+            GrandTotal = totalAmount - request.DiscountAmount ?? 0,
             Notes = request.Notes,
             Items = request.Items.Select(x => new SaleItem
             {
@@ -89,6 +90,21 @@ public sealed class CreateSaleCommandHandler(
         };
 
         context.Sales.Add(sale);
+
+        if(request.PaidAmount is (not null and > 0))
+        {
+            var paymentData = new CustomerPayment
+            {
+                Amount = request.PaidAmount ?? 0,
+                CustomerId = request.CustomerId,
+                IsActive = true,
+                PaymentDate = request.SaleDate,
+                PaymentMethod = "Cash",
+                Notes = "Paid during sales"
+            };
+
+            context.CustomerPayments.Add(paymentData);
+        }
 
         await context.SaveChangesAsync(cancellationToken);
 
