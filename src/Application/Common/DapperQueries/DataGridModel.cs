@@ -10,10 +10,10 @@ public abstract record DataGridModel : IDataGrid
     public int PageNumber { get; set; } = 1;
     public int PageSize { get; set; } = 10;
     public int Offset { get; set; } = 0;
-    
+
     // Sortable
-    public string SortField { get; set; }
-    public int? SortOrder { get; set; }
+    public string SortField { get; set; } = "Id";
+    public int? SortOrder { get; set; } = -1;
     public string? DefaultSortField { get; set; }
     
     // Caching

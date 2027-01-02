@@ -13,7 +13,9 @@ namespace Application.Features.Sales.Commands;
 public sealed record SaleItemRequest(
     string ProductName,
     decimal Quantity,
-    decimal UnitPrice
+    string Unit,
+    decimal UnitPrice,
+    string Remarks
 );
 public sealed record CreateSaleCommand(
     Guid CustomerId,
@@ -22,6 +24,7 @@ public sealed record CreateSaleCommand(
     decimal? DiscountAmount,
     decimal? PaidAmount,
     string? Notes,
+    string? PaymentMethod,
     List<SaleItemRequest> Items
 ) : ITenantCacheInvalidatorCommand<Guid>
 {
@@ -77,7 +80,7 @@ public sealed class CreateSaleCommandHandler(
             InvoiceNumber = request.InvoiceNumber,
             TotalAmount = totalAmount,
             DiscountAmount = request.DiscountAmount ?? 0,
-            GrandTotal = totalAmount - request.DiscountAmount ?? 0,
+            GrandTotal = totalAmount - (request.DiscountAmount ?? 0),
             Notes = request.Notes,
             Items = request.Items.Select(x => new SaleItem
             {
@@ -85,7 +88,9 @@ public sealed class CreateSaleCommandHandler(
                 Quantity = x.Quantity,
                 UnitPrice = x.UnitPrice,
                 LineTotal = decimal.Round(
-                    x.Quantity * x.UnitPrice, 2)
+                    x.Quantity * x.UnitPrice, 2),
+                Unit = x.Unit,
+                Remarks = x.Remarks,
             }).ToList()
         };
 
@@ -99,8 +104,8 @@ public sealed class CreateSaleCommandHandler(
                 CustomerId = request.CustomerId,
                 IsActive = true,
                 PaymentDate = request.SaleDate,
-                PaymentMethod = "Cash",
-                Notes = "Paid during sales"
+                PaymentMethod = request.PaymentMethod,
+                Notes = request.Notes ?? "Paid during sales"
             };
 
             context.CustomerPayments.Add(paymentData);
